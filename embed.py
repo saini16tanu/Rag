@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_ollama import OllamaEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 from load import load_pdf
 from split import split_text
@@ -7,7 +7,7 @@ from split import split_text
 load_dotenv()
 
 def build_vector_store(chunks):
-    embedding = GoogleGenerativeAIEmbeddings(model="c")
+    embedding = OllamaEmbeddings(model="nomic-embed-text")
     vector_store = InMemoryVectorStore.from_texts(
         texts=[chunk.page_content for chunk in chunks],
         embedding=embedding,
